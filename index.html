@@ -39,8 +39,8 @@
 <body>
   <model-viewer
     id="mv"
-    src="./model02.glb"
-    ios-src="./model.usdz"
+    src="./copy.glb?v=5"
+    ios-src="./copy.usdz"
     ar
     ar-modes="webxr scene-viewer quick-look"
     camera-controls
@@ -49,18 +49,6 @@
     shadow-intensity="1"
     alt="3D AR モデル">
   </model-viewer>
-  <script>
-    const mv = document.getElementById('mv');
-    mv.addEventListener('load', () => {
-      if (mv.model && mv.model.animations && mv.model.animations.length > 0) {
-        mv.model.animations.forEach((anim) => {
-          const action = mv.model.mixer.clipAction(anim);
-          action.reset();
-          action.play();
-        });
-      }
-    });
-  </script>
   <audio id="bgm" src="./bgm.mp3" loop></audio>
   <div class="controls">
     <button id="soundBtn" type="button">♪ 音を再生 / 停止</button>
