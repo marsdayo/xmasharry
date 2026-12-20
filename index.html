@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D AR Card</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      background: #141824;
+      color: #ffffff;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    model-viewer {
+      width: 100%;
+      max-width: 600px;
+      height: 75vh;
+    }
+    .controls {
+      margin-top: 12px;
+      display: flex;
+      gap: 12px;
+    }
+    button {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <model-viewer
+    id="mv"
+    src="./tamesi001.glb?v=6"
+    ios-src="./tamesi002.usdz?v=6"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    camera-controls
+    auto-rotate
+    autoplay
+    shadow-intensity="1"
+    alt="3D AR モデル">
+  </model-viewer>
+  <audio id="bgm" src="./bgm.mp3" loop></audio>
+  <div class="controls">
+    <button id="soundBtn" type="button">♪ 音を再生 / 停止</button>
+  </div>
+  <script>
+    const bgm = document.getElementById('bgm');
+    const btn = document.getElementById('soundBtn');
+    btn.addEventListener('click', async () => {
+      if (bgm.paused) {
+        await bgm.play();
+        btn.textContent = '♪ 音を止める';
+      } else {
+        bgm.pause();
+        btn.textContent = '♪ 音を再生 / 停止';
+      }
+    });
+  </script>
+</body>
+</html>
